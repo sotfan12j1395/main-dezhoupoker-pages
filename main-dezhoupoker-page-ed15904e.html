@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+  <title>德州扑克 · 简明知识库</title>
+  <style>
+    /* 基础重置 & 浅灰基调 */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background-color: #f4f5f7;
+      color: #2c3e50;
+      line-height: 1.65;
+      padding: 2rem 1.5rem;
+    }
+
+    .page {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* 标题区 */
+    .hero {
+      margin-bottom: 2.8rem;
+    }
+
+    .hero h1 {
+      font-size: 2.2rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: #1f2a36;
+      border-left: 5px solid #3f7b9e;
+      padding-left: 1.1rem;
+    }
+
+    .hero .subhead {
+      margin-top: 0.6rem;
+      font-size: 1.05rem;
+      color: #4f5b67;
+      max-width: 650px;
+    }
+
+    /* 网格 / 卡片系统 */
+    .grid-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.8rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid #dfe3e8;
+      border-radius: 18px;
+      padding: 1.8rem 1.6rem 2rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03), 0 1px 3px rgba(0, 0, 0, 0.02);
+      transition: box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+    }
+
+    .card h2 {
+      font-size: 1.3rem;
+      font-weight: 500;
+      margin-bottom: 1rem;
+      color: #1e2b3c;
+      border-bottom: 2px solid #e8ecf0;
+      padding-bottom: 0.5rem;
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      font-weight: 500;
+      margin: 1.1rem 0 0.3rem;
+      color: #2e4055;
+    }
+
+    .card p, .card li {
+      font-size: 0.95rem;
+      color: #36454f;
+    }
+
+    .card ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .card li {
+      padding: 0.4rem 0 0.4rem 1.4rem;
+      position: relative;
+    }
+
+    .card li::before {
+      content: "·";
+      position: absolute;
+      left: 0.2rem;
+      color: #5f7d9c;
+      font-weight: bold;
+    }
+
+    .notice-box {
+      background: #f9fafc;
+      border-left: 4px solid #a0b8cc;
+      border-radius: 0 14px 14px 0;
+      padding: 1.2rem 1.4rem;
+      margin: 1.2rem 0 0.5rem;
+    }
+
+    .notice-box p {
+      margin: 0.2rem 0;
+      font-size: 0.92rem;
+    }
+
+    .label-tip {
+      display: inline-block;
+      background: #dde5ed;
+      color: #20394c;
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 0.15rem 0.7rem;
+      border-radius: 30px;
+      letter-spacing: 0.3px;
+      margin-right: 0.4rem;
+    }
+
+    /* 全宽卡片 (特殊) */
+    .full-card {
+      background: #ffffff;
+      border: 1px solid #dfe3e8;
+      border-radius: 18px;
+      padding: 1.8rem 1.8rem 2.2rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+      margin-bottom: 2.5rem;
+    }
+
+    .flex-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      align-items: flex-start;
+    }
+
+    .flex-row .col {
+      flex: 1 1 200px;
+    }
+
+    .faq-item {
+      margin-bottom: 1.2rem;
+    }
+
+    .faq-item strong {
+      display: block;
+      font-weight: 500;
+      color: #1f3342;
+      margin-bottom: 0.25rem;
+    }
+
+    .faq-item p {
+      margin-left: 0.1rem;
+      color: #41525e;
+    }
+
+    .link-sentence {
+      background: #f0f3f7;
+      padding: 1rem 1.4rem;
+      border-radius: 40px;
+      display: inline-block;
+      font-size: 0.95rem;
+      margin-top: 0.4rem;
+      border: 1px solid #d7dee6;
+    }
+
+    .link-sentence a {
+      color: #1b5a7a;
+      font-weight: 500;
+      text-decoration: none;
+      border-bottom: 1px dashed #7f9bb3;
+    }
+
+    .link-sentence a:hover {
+      border-bottom: 2px solid #1b5a7a;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid #dbe0e6;
+      margin: 1.6rem 0 1rem;
+    }
+
+    .footer-note {
+      text-align: center;
+      color: #6a7b88;
+      font-size: 0.85rem;
+      padding: 1.5rem 0 0.2rem;
+      border-top: 1px solid #dce1e7;
+      margin-top: 2rem;
+    }
+
+    /* 响应式 */
+    @media (max-width: 800px) {
+      .grid-2col {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+
+      .hero h1 {
+        font-size: 1.7rem;
+      }
+
+      body {
+        padding: 1.5rem 1rem;
+      }
+
+      .card, .full-card {
+        padding: 1.5rem 1.2rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .flex-row {
+        flex-direction: column;
+        gap: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- hero -->
+  <div class="hero">
+    <h1>♢ 德州扑克 · 简明知识库</h1>
+    <div class="subhead">
+      从手牌评估到牌桌礼仪，这里整理了一组实用指南与常见提醒，适合刚入门或想温习细节的玩家。
+    </div>
+  </div>
+
+  <!-- 两栏卡片：指南区 + 提示区 -->
+  <div class="grid-2col">
+
+    <!-- 左侧：简明指南卡片 -->
+    <div class="card">
+      <h2>📘 简明指南</h2>
+      <p style="margin-bottom: 0.5rem;">了解基本规则和位置概念，能帮助你更顺畅地上手。以下几条是许多玩家最先关注的环节：</p>
+      <ul>
+        <li><strong>起手牌筛选</strong> – 同花连张、高对、A带大踢脚通常值得参与；小边缘牌建议多观察。</li>
+        <li><strong>位置价值</strong> – 庄位（按钮位）在翻后拥有信息优势，盲注位则需要更谨慎。</li>
+        <li><strong>底池赔率速算</strong> – 简单对比跟注成本与潜在赢率，避免长期无谓投入。</li>
+        <li><strong>翻牌圈结构</strong> – 湿润牌面（顺花听牌可能）与干燥牌面（无连接）的打法差异明显。</li>
+      </ul>
+      <div class="notice-box">
+        <p><span class="label-tip">推荐阅读</span> 如果你希望系统梳理规则和常用术语，可以随时参考 <a href="https://main-dezhoupoker.com" style="color:#1b5a7a; text-decoration: underline; text-underline-offset: 3px;">德州扑克</a> 中的基础页面，那里有更细致的分类解释。</p>
+      </div>
+    </div>
+
+    <!-- 右侧：访问提醒 / 场景卡片 -->
+    <div class="card">
+      <h2>⚠️ 访问提醒 · 日常场景</h2>
+      <p>线上牌局或朋友局都有一些容易忽略的细节，这里整理了几条真实感受：</p>
+      <ul>
+        <li><strong>网络与设备</strong> – 牌局中途断线可能造成盲注损失，建议使用稳定网络并提前检查电量。</li>
+        <li><strong>时间管理</strong> – 每手牌有思考时限，超时自动弃牌；多桌玩家尤其注意节奏。</li>
+        <li><strong>对手观察</strong> – 即使是线上，入池率、加注频率也能反映风格，善用统计功能。</li>
+        <li><strong>情绪暂停</strong> – 连续输掉底池后，起身休息五分钟比急着翻本更有效。</li>
+      </ul>
+      <div style="margin-top: 1.2rem; background: #f2f5f9; border-radius: 14px; padding: 0.8rem 1.2rem;">
+        <p style="font-size: 0.92rem;">💡 很多新手会忽略“翻前加注尺寸”对翻后决策的影响。试着在翻前建立更一致的加注范围，能减少被动局面。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 全宽卡片：相关信息 +  FAQ 摘要 -->
+  <div class="full-card">
+    <div class="flex-row">
+      <div class="col" style="flex: 1.4;">
+        <h2 style="border-bottom: 2px solid #e2e8f0; padding-bottom: 0.4rem; margin-bottom: 1rem;">📎 相关信息</h2>
+        <p style="margin-bottom: 0.8rem;">除了手牌强度，牌桌氛围和资金管理也是长期游戏的重要部分。以下信息来自常见讨论：</p>
+        <ul>
+          <li><strong>资金建议</strong> – 买入不超过总资金的5%，避免单次损失影响心态。</li>
+          <li><strong>常见术语</strong> – "c-bet"（持续下注）、"float"（缠打）、"range"（范围）值得熟悉。</li>
+          <li><strong>平台差异</strong> – 不同线上环境的ante结构、行动速度有差别，入场前先观察两圈。</li>
+        </ul>
+        <div class="link-sentence">
+          更多细节可以在 <a href="https://main-dezhoupoker.com">德州扑克</a> 的页面中找到对应章节，包括牌例和概率参考。
+        </div>
+      </div>
+      <div class="col" style="flex: 1;">
+        <h2 style="border-bottom: 2px solid #e2e8f0; padding-bottom: 0.4rem; margin-bottom: 1rem;">❓ 常见疑问（摘要）</h2>
+        <div class="faq-item">
+          <strong>Q: 翻牌圈听花，该跟注还是加注？</strong>
+          <p>取决于对手范围、隐含赔率以及你的位置。通常半诈唬加注是有利可图的，但需要评估对手弃牌率。</p>
+        </div>
+        <div class="faq-item">
+          <strong>Q: 小对子（22–66）怎么玩？</strong>
+          <p>便宜入池看翻牌，击中set（三条）是主要价值来源；如果翻牌没中且面对持续下注，多数情况可弃牌。</p>
+        </div>
+        <div class="faq-item">
+          <strong>Q: 线上比赛后期，短码策略？</strong>
+          <p>推弃模式为主，选择合适时机用A高牌或对子全下，减少跟注开牌的比例。</p>
+        </div>
+      </div>
+    </div>
+    <hr>
+    <p style="font-size: 0.9rem; color: #4f5f6c; margin: 0.2rem 0 0;">
+      ✦ 本页为知识库入口，内容仅供参考。实际牌局请根据具体规则和对手调整。
+    </p>
+  </div>
+
+  <!-- 底部 -->
+  <div class="footer-note">
+    德州扑克 · 简明知识库 · 日常更新
+  </div>
+</div>
+</body>
+</html>
